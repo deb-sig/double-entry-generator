@@ -79,8 +79,12 @@ func (a *Alipay) Translate(filename string) (*ir.IR, error) {
 
 		a.LineNum++
 
-		if a.LineNum <= 22 {
-			// bypass the useless
+		if !a.TitleParsed {
+			// Bypass the preamble. Its length varies between exports, so
+			// skip everything up to and including the column header row.
+			if strings.TrimSpace(line[0]) == "交易时间" {
+				a.TitleParsed = true
+			}
 			continue
 		}
 
